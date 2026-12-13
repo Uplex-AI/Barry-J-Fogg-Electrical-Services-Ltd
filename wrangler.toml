@@ -1,0 +1,10 @@
+name = "barry-fogg-electrical"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Cloudflare Pages project. There is no Worker `main` entry.
+# API routes live in functions/ and are deployed with the Pages build.
+# Secrets (Pages → Settings → Environment variables):
+#   DATABASE_URL, SESSION_SECRET, RESEND_API_KEY, EMAIL_FROM,
+#   NOTIFICATION_EMAIL, APP_URL, ADMIN_BOOTSTRAP_PASSWORD
