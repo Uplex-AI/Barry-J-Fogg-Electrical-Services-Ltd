@@ -211,13 +211,13 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       </section>
 
       {/* Section 3: Core Services */}
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-[#1A2332] via-[#243044] to-[#141b27] text-white">
+      <section className="pt-16 sm:pt-20 pb-20 sm:pb-24 bg-gradient-to-br from-[#1A2332] via-[#243044] to-[#141b27] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Domestic, commercial and industrial
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#005EC4] rounded-full" aria-hidden="true" />
+            <span className="home-section-rule" aria-hidden="true" />
             <p className="mt-4 text-base text-blue-100">
               Rewiring, testing, EV charge points, fire alarms, security, data cabling and industrial power.
             </p>
@@ -231,7 +231,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
                 <StaggerItem key={svc.id} className="h-full">
                   <Link
                     to={svc.slug}
-                    className="group h-full flex flex-col bg-white rounded-2xl border border-white/15 shadow-lg overflow-hidden hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                    className="group h-full flex flex-col bg-white rounded-xl border border-white/15 border-t-[3px] border-t-[#005EC4] shadow-lg overflow-hidden hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
                   >
                     <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                       <ResilientImage
@@ -266,15 +266,25 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
         </div>
       </section>
 
-      {/* Cinematic work strip: company footage, no extra claims */}
-      <section className="relative bg-[#141a22] overflow-hidden" aria-label="Electrical installation footage">
-        <div className="home-cinematic aspect-[16/9] sm:aspect-[21/9] lg:aspect-[2.6/1]">
-          <HeroFilm poster={IMAGE_ASSETS.heroTeam} className="absolute inset-0 h-full w-full object-cover object-center" />
-          <div className="absolute inset-0 home-cinematic-scrim" aria-hidden="true" />
+      {/* Mid-page footage: rounded card overlapping the services / checker boundary */}
+      <section className="home-work-film-stage" aria-label="Electrical installation footage">
+        <div className="home-work-film-stage__split" aria-hidden="true">
+          <div className="home-work-film-stage__above" />
+          <div className="home-work-film-stage__below" />
+        </div>
+        <div className="relative max-w-6xl mx-auto">
+          <ScrollReveal>
+            <div className="home-work-film__card">
+              <div className="home-cinematic aspect-[16/10] sm:aspect-[2.15/1] lg:aspect-[2.4/1]">
+                <HeroFilm poster={IMAGE_ASSETS.heroTeam} className="absolute inset-0 h-full w-full object-cover object-center" />
+                <div className="absolute inset-0 home-cinematic-scrim" aria-hidden="true" />
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      <section id="readiness" className="py-16 sm:py-20 bg-white border-b border-slate-100">
+      <section id="readiness" className="pt-10 sm:pt-14 pb-16 sm:pb-20 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ReadinessChecker />
         </div>
@@ -296,11 +306,11 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       {/* Section 5: Featured Home Comfort Solutions */}
       <section className="py-16 sm:py-20 bg-gradient-to-br from-[#1A2332] via-[#1A2332] to-[#141b27] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-10">
+          <ScrollReveal className="max-w-2xl mb-10">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
               On the tools
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#005EC4] rounded-full" aria-hidden="true" />
+            <span className="home-section-rule" aria-hidden="true" />
             <p className="mt-4 text-base text-blue-100">
               EV charge points, fire detection, and the security and power work the office is asked for most.
             </p>
@@ -310,7 +320,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             <StaggerItem>
               <Link
                 to="/ev-charge-points"
-                className="group h-full block relative rounded-2xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                className="group h-full block relative rounded-xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <ResilientImage
@@ -333,7 +343,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             <StaggerItem>
               <Link
                 to="/fire-alarms"
-                className="group h-full block relative rounded-2xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                className="group h-full block relative rounded-xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <ResilientImage
@@ -356,7 +366,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             <StaggerItem>
               <Link
                 to="/security-systems"
-                className="group h-full block relative rounded-2xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out"
+                className="group h-full block relative rounded-xl overflow-hidden border border-white/15 bg-white shadow-lg hover:border-[#005EC4] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <ResilientImage
@@ -382,11 +392,11 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       {/* Section 6: Why Choose Artisan? */}
       <section className="py-16 sm:py-20 bg-[#f5f7fa] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1a1b1f] tracking-tight">
               Why the office gets the call
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#005EC4] rounded-full" aria-hidden="true" />
+            <span className="home-section-rule" aria-hidden="true" />
           </ScrollReveal>
 
           <ScrollReveal className="mb-10 overflow-hidden rounded-2xl border border-slate-200">
@@ -399,7 +409,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
 
           <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1A2332] flex items-center justify-center">
@@ -421,7 +431,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             </StaggerItem>
 
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1A2332] flex items-center justify-center">
@@ -443,7 +453,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             </StaggerItem>
 
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1A2332] flex items-center justify-center">
@@ -465,7 +475,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
             </StaggerItem>
 
             <StaggerItem className="h-full">
-              <div className="h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-md transition-all duration-300 ease-out">
+              <div className="h-full rounded-xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#1A2332]/45 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1A2332] flex items-center justify-center">
@@ -520,11 +530,11 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
       {/* Section 8: Frequently Asked Questions */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
+          <ScrollReveal className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1a1b1f] tracking-tight">
               Frequently Asked Questions
             </h2>
-            <div className="mx-auto mt-3 w-16 h-1 bg-[#005EC4] rounded-full" aria-hidden="true" />
+            <span className="home-section-rule" aria-hidden="true" />
           </ScrollReveal>
 
           <ScrollReveal delay={0.05}>
@@ -532,7 +542,7 @@ export function HomePage({ settings, services, faqs }: HomePageProps) {
               {homeFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 return (
-                  <div key={faq.id} className="rounded-xl border border-slate-200 bg-[#fafafa] overflow-hidden">
+                  <div key={faq.id} className="rounded-lg border border-slate-200 bg-white overflow-hidden">
                     <button
                       type="button"
                       aria-expanded={isOpen}

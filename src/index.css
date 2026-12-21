@@ -143,6 +143,66 @@
   min-height: 14.5rem;
 }
 
+.home-work-film-stage {
+  position: relative;
+  z-index: 12;
+  padding: 1.15rem 1rem 1.35rem;
+}
+
+.home-work-film-stage__split {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 46% 54%;
+  pointer-events: none;
+}
+
+.home-work-film-stage__above {
+  background: #141b27;
+}
+
+.home-work-film-stage__below {
+  background: #ffffff;
+}
+
+.home-work-film__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #141a22;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 28px 56px -28px rgba(16, 22, 32, 0.62),
+    0 10px 22px -14px rgba(16, 22, 32, 0.28);
+  outline: 1px solid rgba(255, 255, 255, 0.28);
+  outline-offset: -1px;
+}
+
+.home-section-rule {
+  display: block;
+  width: 2.75rem;
+  height: 0.22rem;
+  margin-top: 0.85rem;
+  border-radius: 999px;
+  background: #005ec4;
+}
+
+@media (min-width: 640px) {
+  .home-work-film-stage {
+    padding: 1.6rem 1.5rem 1.85rem;
+  }
+
+  .home-work-film__card {
+    border-radius: 1.65rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-work-film-stage {
+    padding: 1.85rem 2rem 2.1rem;
+  }
+}
+
 .home-cinematic__plane {
   inset: 0;
   transform: scale(1.03);
@@ -178,6 +238,14 @@
 
   .home-cinematic {
     min-height: 12.5rem;
+  }
+
+  .home-work-film-stage {
+    padding: 0.95rem 0.9rem 1.15rem;
+  }
+
+  .home-work-film__card {
+    border-radius: 1.1rem;
   }
 }
 
